@@ -7,7 +7,7 @@
 #define NOB_IMPLEMENTATION
 #include "./thirdparty/nob.h"
 
-#define CFLAGS "-Wall", "-Wextra", "-std=c99", "-pedantic"
+#define CFLAGS "-Wall", "-Wextra", "-std=c99", "-D_POSIX_C_SOURCE=200112L"
 #define DEBUG_FLAGS "-g", "-O0", "-DDEBUG"
 #define VALGRIND_FLAGS "--leak-check=full", "--show-leak-kinds=all", "-s"
 

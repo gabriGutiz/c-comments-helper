@@ -3,4 +3,9 @@ main.old
 main.exe
 main.exe.old
 main.obj
+nob
+nob.old
+nob.exe
+nob.exe.old
+nob.obj
 build/

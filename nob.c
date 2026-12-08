@@ -3,8 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define NOB_UNSTRIP_PREFIX
 #define NOB_IMPLEMENTATION
-#include "nob.h"
+#include "./thirdparty/nob.h"
 
 #define CFLAGS "-Wall", "-Wextra", "-std=c99", "-pedantic"
 #define DEBUG_FLAGS "-g", "-O0", "-DDEBUG"

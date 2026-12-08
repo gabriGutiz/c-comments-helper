@@ -9,3 +9,4 @@ nob.exe
 nob.exe.old
 nob.obj
 build/
+/tests/test_runner

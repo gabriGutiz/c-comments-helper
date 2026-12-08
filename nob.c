@@ -14,12 +14,14 @@
 #define CFILE "main.c"
 #define CC "clang"
 #define BIN "./main"
+#define TEST_BIN "./tests/test_runner"
 
 #define CLEAR_CMD "rm", "-f", BIN
 #define BUILD_CMD CC, CFLAGS, CFILE, "-o", BIN
 #define RUN_CMD BIN
 #define DEBUG_CMD "gdb", "-tui", BIN
 #define VAL_CMD "valgrind", VALGRIND_FLAGS, BIN
+#define BUILD_TESTS_CMD CC, CFLAGS, "tests/test_main.c", "-o", TEST_BIN
 
 #define IS(a, b) strcmp(a, b)
 
@@ -37,16 +39,29 @@ int main(int argc, char **argv)
 
     for (int i = 0; i < argc && argc != 1; ++i) {
         Nob_Cmd cmdn = {0};
+        // TODO: think about this logic
         if (IS(argv[i], "run") == 0) {
             nob_cmd_append(&cmdn, RUN_CMD);
+            cmdv[cmdc] = cmdn;
+            cmdc++;
         } else if (IS(argv[i], "debug") == 0) {
             nob_cmd_append(&build_cmd, DEBUG_FLAGS);
             nob_cmd_append(&cmdn, DEBUG_CMD);
+            cmdv[cmdc] = cmdn;
+            cmdc++;
         } else if (IS(argv[i], "validate") == 0) {
             nob_cmd_append(&cmdn, VAL_CMD);
+            cmdv[cmdc] = cmdn;
+            cmdc++;
+        } else if (IS(argv[i], "test") == 0) {
+            nob_cmd_append(&cmdn, BUILD_TESTS_CMD);
+            cmdv[cmdc] = cmdn;
+            cmdc++;
+            Nob_Cmd cmdt = {0};
+            nob_cmd_append(&cmdt, TEST_BIN);
+            cmdv[cmdc] = cmdt;
+            cmdc++;
         } else continue;
-        cmdv[cmdc] = cmdn;
-        cmdc++;
     }
 
     // Default commands
